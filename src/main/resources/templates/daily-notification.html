@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #374151;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 10px;
+        }
+
+        .task-item {
+            background-color: #f9fafb;
+            border-left: 4px solid #6366f1;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .task-name {
+            color: #111827;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .task-desc {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: #ffffff !important;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .footer {
+            background-color: #f9fafb;
+            padding: 20px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .badge {
+            background: #ffffff;
+            color: #6366f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge" th:text="'GÜN #' + ${dayNumber}">GÜN #1</span>
+            <h1>İrade Kampı</h1>
+            <p th:text="${dailyTheme}">Tema</p>
+        </div>
+        <div class="content">
+            <p th:text="'Selam ' + ${userName} + '! 👋'"></p>
+            <div class="section-title">Bugünkü Yol Haritan</div>
+
+            <div th:each="task : ${tasks}" class="task-item">
+                <span class="task-name" th:text="'📍 ' + ${task.identity.label}">📍 Görev</span>
+                <span class="task-desc" th:text="${task.description}">Açıklama</span>
+            </div>
+
+            <div th:if="${achievements}" style="margin-top: 25px;">
+                <div class="section-title">✅ Günün Kazanımları</div>
+                <div class="task-item" style="border-left-color: #10b981; background-color: #f0fdf4;">
+                    <span class="task-desc" style="color: #065f46;" th:text="${achievements}">Kazanımlar</span>
+                </div>
+            </div>
+
+            <div th:if="${videoUrls != null and !videoUrls.empty}" style="margin-top: 25px;">
+                <div class="section-title">🎥 Video Linkleri</div>
+                <div th:each="url, iter : ${videoUrls}" class="task-item" style="border-left-color: #ef4444;">
+                    <span class="task-name">
+                        <span th:text="${iter.index + 1} + '. Video: '">1. Video: </span>
+                        <a th:href="${url}" th:text="${url}" style="color: #6366f1; text-decoration: none;">Link</a>
+                    </span>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <a th:href="@{|${baseUrl}/daily/tasks/${token}|}" class="btn">GÖREVLERİ TAMAMLA</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p>"Binlerce kilometrelik bir yolculuk tek bir adımla başlar."</p>
+            <p>&copy; 2024 İrade Kampı Asistanı. Tüm Hakları İradendedir.</p>
+        </div>
+    </div>
+</body>
+
+</html>

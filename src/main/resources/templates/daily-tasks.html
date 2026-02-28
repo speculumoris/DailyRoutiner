@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günlük Görevlerim | İrade Kampı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #a855f7;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.15) 0, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .theme-text {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .task-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(4px);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .checkbox-container {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .task-item.completed .checkbox-container {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .checkbox-container svg {
+            width: 16px;
+            height: 16px;
+            color: white;
+            display: none;
+        }
+
+        .task-item.completed .checkbox-container svg {
+            display: block;
+        }
+
+        .task-content {
+            flex-grow: 1;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .task-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 32px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Success Message Overlay */
+        #success-toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+            z-index: 100;
+        }
+
+        #success-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge" th:text="${campName} + ' - Gün ' + ${campDay}">Öz Farkındalık - Gün 1</div>
+            <h1 th:text="'Selam, ' + ${user.name}">Selam, Savaşçı</h1>
+            <p class="theme-text" th:text="${progress.dailyTheme}">Günün Teması</p>
+        </div>
+
+        <div class="card">
+            <ul class="task-list">
+                <li th:each="task : ${progress.tasks}" class="task-item"
+                    th:classappend="${task.completed} ? 'completed' : ''" th:attr="data-task-id=${task.id}"
+                    th:onclick="'toggleTask(this, ' + ${task.id} + ')'">
+                    <div class="checkbox-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <span class="task-title" th:text="${task.identity.label}">Görev</span>
+                        <p class="task-desc" th:text="${task.description}">Açıklama</p>
+                    </div>
+                </li>
+            </ul>
+
+            <button class="save-btn" onclick="saveProgress()">DEĞİŞİKLİKLERİ KAYDET</button>
+        </div>
+
+        <div class="footer-note">
+            <p>"Her gün bir adım, seni zirveye taşır."</p>
+        </div>
+    </div>
+
+    <div id="success-toast">İlerlemen kaydedildi! 🔥</div>
+
+    <script>
+        const updatedTasks = new Set();
+
+        function toggleTask(element, taskId) {
+            element.classList.toggle('completed');
+            if (updatedTasks.has(taskId)) {
+                updatedTasks.delete(taskId);
+            } else {
+                updatedTasks.add(taskId);
+            }
+        }
+
+        function saveProgress() {
+            const btn = document.querySelector('.save-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'KAYDEDİLİYOR...';
+            btn.disabled = true;
+
+            const completedIds = Array.from(document.querySelectorAll('.task-item.completed'))
+                .map(el => parseInt(el.getAttribute('data-task-id')));
+
+            fetch(window.location.href + '/save', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(completedIds)
+            })
+                .then(response => {
+                    if (response.ok) {
+                        const toast = document.getElementById('success-toast');
+                        toast.classList.add('show');
+                        setTimeout(() => {
+                            toast.classList.remove('show');
+                        }, 3000);
+                    } else {
+                        alert('Bir hata oluştu, lütfen tekrar deneyin.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Sunucuya bağlanılamadı.');
+                })
+                .finally(() => {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                });
+        }
+    </script>
+</body>
+
+</html>

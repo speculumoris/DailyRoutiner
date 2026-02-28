@@ -1,0 +1,22 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.restore
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# Spring Boot
+.mvn/wrapper/maven-wrapper.jar
+# IntelliJ
+.idea/
+*.iml
+*.iws
+# DS_Store
+.DS_Store
+# Log files
+*.log
+# Environment Variables
+.env
